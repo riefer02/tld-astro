@@ -1,0 +1,46 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  size?: "default" | "wide";
+  class?: string;
+}
+
+const { href, external = true, size = "default", class: className } = Astro.props;
+
+const sizeClasses = {
+  default: "px-6 py-3",
+  wide: "w-full max-w-md px-6 py-4 text-center",
+};
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class:list={[
+    "text-white rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105 font-museo",
+    sizeClasses[size],
+    className,
+  ]}
+>
+  <slot />
+</a>
+
+<style>
+  a {
+    font-family: var(--font-museo);
+    background-image: linear-gradient(
+      to right,
+      rgba(252, 96, 118, 0.7),
+      rgba(255, 154, 68, 0.7),
+      rgba(239, 157, 67, 0.7),
+      rgba(231, 85, 22, 0.7)
+    );
+    background-size: 300% 100%;
+  }
+  
+  a:hover {
+    box-shadow: 0 4px 15px 0 rgba(252, 104, 110, 0.5);
+  }
+</style>

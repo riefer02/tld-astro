@@ -1,18 +1,157 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "The Lewd Dudes",
+  description = "The official destination for The Lewd Dudes, a new wave alternative rock band from Austin, Texas.",
+} = Astro.props;
+
+const siteUrl = "https://thelewddudes.com";
+const ogImage = `${siteUrl}/the-lewd-dudes-og.png`;
+
+const schemaMarkup = {
+  "@context": "http://schema.org",
+  "@type": "MusicGroup",
+  name: "The Lewd Dudes",
+  "@id": siteUrl,
+  foundingDate: {
+    "@type": "Date",
+    "@value": "2017-06-01",
+  },
+  foundingLocation: {
+    "@type": "City",
+    name: "Austin",
+  },
+  description:
+    "The Lewd Dudes are the hottest feel good alternative rock and roll band, formed in Austin, Texas in 2017 by Andrew Riefenstahl (Producer + Guitar), Riley Sklar (Bass), Rankin Fetzer (Guitar), Scott Morgan (Keys), and Jordan Hughes (Drums).",
+  url: siteUrl,
+  image: {
+    "@type": "ImageObject",
+    url: ogImage,
+    height: "800",
+    width: "1200",
+  },
+  logo: {
+    "@type": "ImageObject",
+    url: `${siteUrl}/tld-album-cover.jpg`,
+  },
+  sameAs: [
+    "https://www.facebook.com/thelewddudes/",
+    "https://www.instagram.com/thelewddudes/",
+    "https://twitter.com/thelewddudes/",
+    "https://open.spotify.com/artist/65dA1HHvGplN8EcCk4YZOQ",
+    "https://www.youtube.com/channel/UCm4dAQMtI-qmKRbbgT3dbBA",
+    "https://www.tiktok.com/@thelewddudes",
+  ],
+  genre: ["New Wave", "Alternative Rock"],
+  location: {
+    "@type": "Place",
+    name: "Austin, TX",
+  },
+  potentialAction: {
+    "@type": "ListenAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://open.spotify.com/artist/65dA1HHvGplN8EcCk4YZOQ",
+      actionPlatform: [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/IOSPlatform",
+        "http://schema.org/AndroidPlatform",
+      ],
+      httpMethod: "GET",
+      contentType: "text/html",
+    },
+  },
+  member: [
+    {
+      "@type": "Person",
+      name: "Andrew Riefenstahl",
+      memberOf: { "@type": "MusicGroup", name: "The Lewd Dudes" },
+      roleName: ["guitar", "lead vocals", "producer"],
+    },
+    {
+      "@type": "Person",
+      name: "Riley Sklar",
+      memberOf: { "@type": "MusicGroup", name: "The Lewd Dudes" },
+      roleName: ["bass guitar", "vocals"],
+    },
+    {
+      "@type": "Person",
+      name: "Rankin Fetzer",
+      memberOf: { "@type": "MusicGroup", name: "The Lewd Dudes" },
+      roleName: ["guitar", "lead vocals"],
+    },
+    {
+      "@type": "Person",
+      name: "Jordan Hughes",
+      memberOf: { "@type": "MusicGroup", name: "The Lewd Dudes" },
+      roleName: "drums",
+    },
+    {
+      "@type": "Person",
+      name: "Scott Morgan",
+      memberOf: { "@type": "MusicGroup", name: "The Lewd Dudes" },
+      roleName: "keyboards",
+    },
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="@riefer02" />
+    <meta name="theme-color" content="#51dd97" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:creator" content="@thelewddudes" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={siteUrl} />
+
+    <!-- JSON-LD Structured Data -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaMarkup)}
+    />
+
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
   </head>
-  <body>
+  <body class="min-h-screen overflow-x-hidden text-white">
+    <!-- Skip Link for Accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-green)]"
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>
@@ -22,6 +161,6 @@ import "../styles/global.css";
   body {
     margin: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
   }
 </style>

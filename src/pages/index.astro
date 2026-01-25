@@ -1,15 +1,149 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-import { Button } from '@/components/ui/button';
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import MobileNav from "@/components/MobileNav";
+import Biography from "@/components/sections/Biography.astro";
+import SpotifyPlayer from "@/components/embeds/SpotifyPlayer.astro";
+import YouTubeEmbed from "@/components/embeds/YouTubeEmbed.astro";
+import AlbumShowcase from "@/components/AlbumShowcase.astro";
+import PressSection from "@/components/sections/PressSection.astro";
+import SocialLinks from "@/components/sections/SocialLinks.astro";
+import Footer from "@/components/Footer.astro";
+
+import { playlists } from "@/lib/data/playlists";
+import { youtubeVideos } from "@/lib/data/videos";
+
+// Images
+import backgroundImage from "@/assets/images/green-promo-3840x2160.jpg";
+import keepAustinImage from "@/assets/images/keep-austin-press.jpeg";
+import poolImage from "@/assets/images/pool-tld.jpg";
+import habitableZoneImage from "@/assets/images/habitable-zone-album-cover.jpg";
+import malbecImage from "@/assets/images/malbec-album-cover.jpg";
+import tldAlbumImage from "@/assets/images/tld-album-cover.jpg";
+
+const liveVideoId = "-bkpw7aevDw";
 ---
 
-<Layout>
-	<Welcome />
-	<div class="flex justify-center gap-4 py-8">
-		<Button>Default</Button>
-		<Button variant="secondary">Secondary</Button>
-		<Button variant="outline">Outline</Button>
-		<Button variant="destructive">Destructive</Button>
-	</div>
+<Layout title="The Lewd Dudes | Alternative Rock Band | Austin Texas">
+  <!-- Fixed Background -->
+  <div class="fixed inset-0 -z-10">
+    <Image
+      src={backgroundImage}
+      alt=""
+      width={1920}
+      quality={80}
+      format="webp"
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/70"></div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <MobileNav client:load />
+
+  <!-- Main Content -->
+  <div class="relative">
+    <!-- Header / Marquee -->
+    <header class="flex flex-col items-center justify-center pt-14 pb-8 px-4">
+      <i class="icon-tld-logo text-[200px] sm:text-[300px] md:text-[400px] lg:text-[450px] xl:text-[500px]"></i>
+      <h1 class="text-center mt-8 text-2xl md:text-4xl xl:text-5xl 2xl:text-6xl text-white">
+        The Lewd Dudes | Alternative Rock Band | Austin, Texas
+      </h1>
+      <h2 class="text-center mt-4 text-lg md:text-xl xl:text-2xl text-white/90 font-rubik">
+        "The Feel Good Rock and Roll Story of the Year"
+      </h2>
+    </header>
+
+    <main id="main-content" class="max-w-6xl mx-auto px-4">
+      <!-- Keep Austin Press Image -->
+      <section class="py-12 md:py-16">
+        <a
+          href="https://www.keep-austin.com/article/137"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block max-w-2xl mx-auto hover:opacity-90 transition-opacity"
+          aria-label="Read more about Keep Austin Weird"
+        >
+          <Image
+            src={keepAustinImage}
+            alt="The Lewd Dudes on the cover of a magazine that says, Keep Austin Weird"
+            width={800}
+            quality={85}
+            format="webp"
+            class="w-full rounded-lg shadow-xl"
+          />
+        </a>
+      </section>
+
+      <!-- Live Video -->
+      <section class="py-12 md:py-16">
+        <YouTubeEmbed videoId={liveVideoId} title="Live Studio Performance of The Lewd Dudes" />
+      </section>
+
+      <!-- Biography -->
+      <Biography />
+
+      <!-- Spotify Players -->
+      <section class="py-12 md:py-16">
+        <div class="flex flex-col lg:flex-row gap-6">
+          {playlists.map((playlist) => (
+            <div class="flex-1">
+              <SpotifyPlayer playlist={playlist} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Pool Image -->
+      <section class="py-12 md:py-16">
+        <Image
+          src={poolImage}
+          alt="The Lewd Dudes by the pool"
+          width={1200}
+          quality={85}
+          format="webp"
+          class="w-full rounded-lg shadow-xl"
+        />
+      </section>
+
+      <!-- YouTube Videos -->
+      <section class="py-12 md:py-16 space-y-12">
+        {youtubeVideos.map((video) => (
+          <YouTubeEmbed videoId={video.videoId} title={video.label} />
+        ))}
+      </section>
+
+      <!-- Album Showcases -->
+      <section class="py-12 md:py-16">
+        <AlbumShowcase
+          title="Habitable Zone"
+          year={2021}
+          spotifyUrl="https://open.spotify.com/album/5R1T2Y89wwXLNgxeAoZREA"
+          image={habitableZoneImage}
+        />
+        <AlbumShowcase
+          title="The Lewd Dudes"
+          year={2018}
+          spotifyUrl="https://open.spotify.com/album/2fIlIJkL10C6IMDhxa7bms"
+          image={tldAlbumImage}
+        />
+        <AlbumShowcase
+          title="Malbec"
+          year={2019}
+          spotifyUrl="https://open.spotify.com/album/0ZOzvLIsvAL1dP5Ed01TEE"
+          image={malbecImage}
+        />
+      </section>
+
+      <!-- Press & Resources -->
+      <PressSection />
+
+      <!-- Social Media -->
+      <SocialLinks />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </div>
 </Layout>

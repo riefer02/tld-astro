@@ -3,7 +3,89 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Custom Fonts */
+@font-face {
+  font-family: "Chelsea Market";
+  src:
+    url("/fonts/ChelseaMarket-Regular.woff2") format("woff2"),
+    url("/fonts/ChelseaMarket-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src:
+    url("/fonts/Rubik-Regular.woff2") format("woff2"),
+    url("/fonts/Rubik-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MuseoModerno";
+  src:
+    url("/fonts/MuseoModerno-Bold.woff2") format("woff2"),
+    url("/fonts/MuseoModerno-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "icomoon";
+  src: url("/fonts/icomoon.eot?28oti1");
+  src:
+    url("/fonts/icomoon.eot?28oti1#iefix") format("embedded-opentype"),
+    url("/fonts/icomoon.ttf?28oti1") format("truetype"),
+    url("/fonts/icomoon.woff?28oti1") format("woff"),
+    url("/fonts/icomoon.svg?28oti1#icomoon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Icon font classes */
+[class^="icon-"],
+[class*=" icon-"] {
+  font-family: "icomoon" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-facebook:before {
+  content: "\e900";
+}
+.icon-instagram:before {
+  content: "\e901";
+}
+.icon-spotify:before {
+  content: "\e902";
+}
+.icon-tld-logo:before {
+  content: "\e903";
+}
+
 @theme inline {
+  /* Font families */
+  --font-chelsea: "Chelsea Market", cursive;
+  --font-rubik: "Rubik", sans-serif;
+  --font-museo: "MuseoModerno", sans-serif;
+
+  /* Brand colors */
+  --color-brand-green: #51dd97;
+  --color-brand-black: #343434;
+
+  /* Radius tokens */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -120,4 +202,15 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Font utility classes */
+.font-chelsea {
+  font-family: var(--font-chelsea);
+}
+.font-rubik {
+  font-family: var(--font-rubik);
+}
+.font-museo {
+  font-family: var(--font-museo);
 }
