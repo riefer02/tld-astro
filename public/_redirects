@@ -1,0 +1,4 @@
+# Netlify serves a file that exists before it applies a redirect rule, so the
+# home page's own file answers 200 at /index.html and gives Google a second
+# copy of the only page on the site. The `!` suffix forces the rule to win.
+/index.html  /  301!
